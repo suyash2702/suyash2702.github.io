@@ -1,8 +1,11 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
+import { AnimatePresence } from "framer-motion";
 import Navbar from "@/components/Navbar";
 import CommandPalette from "@/components/CommandPalette";
+import BootSequence from "@/components/BootSequence";
+import Particles from "@/components/Particles";
 import Hero from "@/components/Hero";
 import CredibilityStrip from "@/components/CredibilityStrip";
 import MissionControl from "@/components/MissionControl";
@@ -15,9 +18,15 @@ import Footer from "@/components/Footer";
 
 export default function Home() {
   const [commandOpen, setCommandOpen] = useState(false);
+  const [booted, setBooted] = useState(false);
+  const [showBoot, setShowBoot] = useState(true);
 
   const openCommand = useCallback(() => setCommandOpen(true), []);
   const closeCommand = useCallback(() => setCommandOpen(false), []);
+  const handleBootComplete = useCallback(() => {
+    setBooted(true);
+    setTimeout(() => setShowBoot(false), 600);
+  }, []);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -32,6 +41,16 @@ export default function Home() {
 
   return (
     <>
+      {/* Boot sequence overlay */}
+      <AnimatePresence>{showBoot && <BootSequence onComplete={handleBootComplete} />}</AnimatePresence>
+
+      {/* Noise texture — always on */}
+      <div className="noise-overlay" />
+
+      {/* Ambient particles */}
+      {booted && <Particles count={20} />}
+
+      {/* Main site */}
       <Navbar onCommandOpen={openCommand} />
       <CommandPalette open={commandOpen} onClose={closeCommand} />
       <main>

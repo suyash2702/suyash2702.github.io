@@ -6,33 +6,33 @@ export const siteConfig = {
     "Founding engineer, backend architect, and AI systems builder. I take complex problems from zero to production with startup speed and systems-grade depth.",
   headline: "I architect systems, ship products, and build AI that works.",
   subheadline:
-    "Founding engineer with 5+ years turning ambitious ideas into production systems — across backend infrastructure, AI products, and full-stack execution.",
-  email: "suyash@example.com",
-  github: "https://github.com/suyash",
-  linkedin: "https://linkedin.com/in/suyash-agrawal",
-  twitter: "https://x.com/suyash",
+    "Founding engineer with 7+ years turning ambitious ideas into production systems — across backend infrastructure, AI products, and full-stack execution.",
+  email: "suyash2702@gmail.com",
+  github: "https://github.com/suyash2702",
+  linkedin: "https://www.linkedin.com/in/suyash-agrawal-25204a131/",
+  twitter: "https://x.com/suyash_2702",
 };
 
 export const stats = [
   {
-    value: "5+",
+    value: "7+",
     label: "Years Building Production Systems",
-    detail: "From early-stage startups to scaled products",
+    detail: "Paytm, Samsung, Airblack, Dippy AI, and beyond",
   },
   {
-    value: "3+",
-    label: "Founding-Stage Ventures",
-    detail: "Built core systems from day zero",
+    value: "IIT BHU",
+    label: "B.Tech — Electronics Engineering",
+    detail: "Indian Institute of Technology, Varanasi · 8.11 CGPA",
   },
   {
     value: "Full-Stack",
     label: "Backend · AI · Product",
-    detail: "Deep backend, applied AI, product thinking",
+    detail: "Java, Node.js, Python, AI/ML, system design",
   },
   {
     value: "0 → 1",
     label: "Zero to Production Builder",
-    detail: "Ideas to deployed, revenue-generating systems",
+    detail: "Founding engineer across 3+ ventures",
   },
 ];
 
@@ -46,10 +46,36 @@ export const missionControl = {
   focus:
     "Right now, I'm deep in AI-powered product systems — memory architectures, intelligent automation, and building tools that compound value over time.",
   narrative:
-    "I've been in the founding trenches — the 2 AM deploys, the pivots, the 'we need this by Monday' sprints. I've built CRMs from scratch, designed AI memory systems, launched products during COVID, and shipped compliance engines in a weekend. I don't just write code. I build the machine.",
+    "IIT BHU grad. Started at Samsung building ML models with pyTorch and CUDA. Shipped a QR onboarding system at Paytm that acquired 1.5 lakh customers in two months. Then went deep into the founding trenches — the 2 AM deploys, the pivots, the 'we need this by Monday' sprints. Built CRMs from scratch, designed AI memory systems, launched products during COVID. I don't just write code. I build the machine.",
 };
 
 export const timeline = [
+  {
+    id: "samsung",
+    period: "May 2018 – Jul 2018",
+    company: "Samsung",
+    role: "Software Development Intern",
+    summary:
+      "Implemented a gesture recognition model using pyTorch and CUDA for smart appliance control systems. Built multi-stage graph construction pipelines and integrated Kalman filters for smooth real-time pose estimation.",
+    stack: ["Python", "PyTorch", "CUDA", "Computer Vision", "Kalman Filters"],
+    impact:
+      "Delivered a working gesture recognition pipeline for Samsung's smart appliance R&D — real-time inference on edge hardware.",
+    highlight:
+      "First taste of production ML at scale. Building models that had to work in real-time on constrained hardware, not just in a Jupyter notebook.",
+  },
+  {
+    id: "paytm",
+    period: "Jul 2019 – Jun 2020",
+    company: "Paytm",
+    role: "Software Engineer",
+    summary:
+      "Designed and developed a QR code-based customer onboarding system for Paytm Fastag — India's electronic toll collection product. Built the end-to-end backend using REST APIs, Java, Spring, Hibernate, and MySQL.",
+    stack: ["Java", "Spring", "Hibernate", "REST APIs", "MySQL"],
+    impact:
+      "Acquired 1.5L+ new Fastag customers in just 2 months through the onboarding system — directly measurable business impact at massive scale.",
+    highlight:
+      "Building for scale at a company processing millions of transactions. Every API had to be bulletproof — real money, real users, real consequences.",
+  },
   {
     id: "smartgym",
     period: "2020 – 2021",
@@ -128,6 +154,21 @@ export const timeline = [
 ];
 
 export const builds = [
+  {
+    id: "paytm-fastag",
+    title: "Paytm Fastag Onboarding",
+    subtitle: "QR-Based Customer Acquisition at Scale",
+    problem:
+      "Paytm Fastag needed to onboard millions of Indian drivers onto electronic toll collection — fast. The existing onboarding flow was friction-heavy and couldn't keep up with government-mandated adoption deadlines.",
+    role: "Designed and built the QR code-based customer onboarding system end-to-end. Owned the backend architecture, API design, database schema, and integration with Paytm's core payment infrastructure.",
+    architecture:
+      "Java/Spring backend with Hibernate ORM and MySQL. RESTful APIs handling QR code generation, user verification, Fastag activation, and wallet linking. Built for high concurrency with connection pooling and optimistic locking for transactional safety.",
+    outcome:
+      "1.5L+ new customers acquired in 2 months. The system became a key acquisition channel, directly contributing to Paytm Fastag's rapid market penetration.",
+    tech: ["Java", "Spring", "Hibernate", "MySQL", "REST APIs", "QR Systems"],
+    difficulty:
+      "Building a fintech onboarding system where every edge case has real financial consequences. Handling concurrent activations, idempotent transactions, and integrating with legacy payment infrastructure — all while shipping under aggressive timelines.",
+  },
   {
     id: "smartgym",
     title: "SmartGym",
@@ -217,21 +258,6 @@ export const builds = [
     ],
     difficulty:
       "Email deliverability is an unsolved problem disguised as a solved one. Building an AI layer that generates high-quality, personalized emails while maintaining sender reputation requires deep infrastructure thinking.",
-  },
-  {
-    id: "salesforce-crm",
-    title: "Enterprise CRM Architecture",
-    subtitle: "Salesforce Integration at Scale",
-    problem:
-      "Airblack's sales and operations teams needed a CRM that mirrored the product's complexity — custom objects, automated workflows, and real-time sync with the backend. Off-the-shelf wasn't an option.",
-    role: "Designed and implemented the complete Salesforce CRM architecture. Wrote custom Apex triggers, batch jobs, and integration middleware to sync Salesforce with the product backend.",
-    architecture:
-      "Custom Salesforce objects and relationships modeling the business domain. Apex triggers for real-time automation. Batch Apex for large-scale data operations. REST middleware for bidirectional sync between Salesforce and Node.js backend.",
-    outcome:
-      "Delivered a CRM that became the operational backbone for sales, success, and ops teams — handling lead management, pipeline tracking, and automated workflows.",
-    tech: ["Java", "Apex", "Salesforce", "Node.js", "REST APIs", "PostgreSQL"],
-    difficulty:
-      "Salesforce's platform constraints (governor limits, trigger order, bulkification) demand a completely different engineering mindset. Building enterprise-grade CRM logic while maintaining startup velocity was a constant tension.",
   },
 ];
 

@@ -9,6 +9,7 @@ import SectionWrapper, {
 } from "@/components/SectionWrapper";
 import { builds } from "@/data/portfolio";
 import { ChevronRight, X } from "lucide-react";
+import GlowCard from "@/components/GlowCard";
 
 function BuildCard({
   build,
@@ -20,49 +21,66 @@ function BuildCard({
   onSelect: () => void;
 }) {
   return (
-    <motion.button
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
+    <motion.div
+      initial={{ opacity: 0, y: 24, scale: 0.97 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
       viewport={{ once: true }}
       transition={{
         duration: 0.6,
         delay: index * 0.1,
         ease: [0.22, 1, 0.36, 1],
       }}
-      onClick={onSelect}
-      className="w-full text-left os-panel os-panel-hover rounded-xl p-6 group cursor-pointer"
     >
-      <div className="flex items-start justify-between gap-4">
-        <div className="flex-1">
-          <div className="font-mono text-[10px] uppercase tracking-[0.15em] text-os-accent/60 mb-2">
-            {build.subtitle}
-          </div>
-          <h3 className="text-lg md:text-xl font-semibold text-zinc-100 mb-2 group-hover:text-os-accent transition-colors">
-            {build.title}
-          </h3>
-          <p className="text-sm text-zinc-500 line-clamp-2">{build.problem}</p>
-          <div className="flex flex-wrap gap-1.5 mt-4">
-            {build.tech.slice(0, 4).map((t) => (
-              <span
-                key={t}
-                className="px-2 py-0.5 rounded text-[11px] font-mono text-zinc-500 bg-white/[0.02] border border-white/[0.04]"
-              >
-                {t}
+      <GlowCard
+        as="button"
+        onClick={onSelect}
+        className="w-full text-left p-6 group cursor-pointer h-full"
+      >
+        {/* Build index */}
+        <div className="flex items-start justify-between gap-4">
+          <div className="flex-1">
+            <div className="flex items-center gap-3 mb-2">
+              <span className="font-mono text-[10px] text-zinc-700">
+                {String(index + 1).padStart(2, "0")}
               </span>
-            ))}
-            {build.tech.length > 4 && (
-              <span className="px-2 py-0.5 rounded text-[11px] font-mono text-zinc-600">
-                +{build.tech.length - 4}
+              <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-os-accent/60">
+                {build.subtitle}
               </span>
-            )}
+            </div>
+            <h3 className="text-lg md:text-xl font-semibold text-zinc-100 mb-2 group-hover:text-os-accent transition-colors duration-300">
+              {build.title}
+            </h3>
+            <p className="text-sm text-zinc-500 line-clamp-2">
+              {build.problem}
+            </p>
+            <div className="flex flex-wrap gap-1.5 mt-4">
+              {build.tech.slice(0, 4).map((t) => (
+                <span
+                  key={t}
+                  className="px-2 py-0.5 rounded text-[11px] font-mono text-zinc-500 bg-white/[0.02] border border-white/[0.04]"
+                >
+                  {t}
+                </span>
+              ))}
+              {build.tech.length > 4 && (
+                <span className="px-2 py-0.5 rounded text-[11px] font-mono text-zinc-600">
+                  +{build.tech.length - 4}
+                </span>
+              )}
+            </div>
           </div>
+          <motion.div
+            whileHover={{ x: 3 }}
+            className="mt-1 shrink-0"
+          >
+            <ChevronRight
+              size={18}
+              className="text-zinc-700 group-hover:text-os-accent transition-all"
+            />
+          </motion.div>
         </div>
-        <ChevronRight
-          size={18}
-          className="text-zinc-700 group-hover:text-os-accent group-hover:translate-x-0.5 transition-all mt-1 shrink-0"
-        />
-      </div>
-    </motion.button>
+      </GlowCard>
+    </motion.div>
   );
 }
 
@@ -82,16 +100,19 @@ function BuildDetail({
       className="fixed inset-0 z-50 flex items-center justify-center p-4 md:p-8"
       onClick={onClose}
     >
-      <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" />
+      <div className="absolute inset-0 bg-black/70 backdrop-blur-md" />
       <motion.div
-        initial={{ opacity: 0, scale: 0.95, y: 10 }}
+        initial={{ opacity: 0, scale: 0.92, y: 20 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
-        exit={{ opacity: 0, scale: 0.95, y: 10 }}
-        transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+        exit={{ opacity: 0, scale: 0.92, y: 20 }}
+        transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
         onClick={(e) => e.stopPropagation()}
-        className="relative z-10 w-full max-w-2xl max-h-[85vh] overflow-y-auto os-panel rounded-2xl border border-white/[0.08]"
+        className="relative z-10 w-full max-w-2xl max-h-[85vh] overflow-y-auto os-panel rounded-2xl border border-white/[0.08] glow-accent"
       >
-        <div className="sticky top-0 z-10 flex items-center justify-between p-6 pb-4 bg-os-surface/90 backdrop-blur-xl border-b border-white/[0.04]">
+        {/* Scanline inside modal */}
+        <div className="scanline" style={{ animationDuration: "4s" }} />
+
+        <div className="sticky top-0 z-10 flex items-center justify-between p-6 pb-4 bg-os-surface/95 backdrop-blur-xl border-b border-white/[0.04]">
           <div>
             <div className="font-mono text-[10px] uppercase tracking-[0.15em] text-os-accent/60 mb-1">
               {build.subtitle}
@@ -109,51 +130,56 @@ function BuildDetail({
         </div>
 
         <div className="p-6 space-y-6">
-          <DetailBlock label="The Problem">{build.problem}</DetailBlock>
-          <DetailBlock label="My Role">{build.role}</DetailBlock>
-          <DetailBlock label="Architecture & Systems Thinking">
-            {build.architecture}
-          </DetailBlock>
-          <DetailBlock label="Outcome & Impact">{build.outcome}</DetailBlock>
-          <DetailBlock label="Why It Was Hard">
-            {build.difficulty}
-          </DetailBlock>
+          {[
+            { label: "The Problem", content: build.problem },
+            { label: "My Role", content: build.role },
+            {
+              label: "Architecture & Systems Thinking",
+              content: build.architecture,
+            },
+            { label: "Outcome & Impact", content: build.outcome },
+            { label: "Why It Was Hard", content: build.difficulty },
+          ].map((block, i) => (
+            <motion.div
+              key={block.label}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: i * 0.08 + 0.2 }}
+            >
+              <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-zinc-600 block mb-2">
+                {block.label}
+              </span>
+              <p className="text-sm text-zinc-300 leading-relaxed">
+                {block.content}
+              </p>
+            </motion.div>
+          ))}
 
-          <div>
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.6 }}
+          >
             <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-zinc-600 block mb-3">
               Key Technologies
             </span>
             <div className="flex flex-wrap gap-2">
-              {build.tech.map((t) => (
-                <span
+              {build.tech.map((t, i) => (
+                <motion.span
                   key={t}
+                  initial={{ opacity: 0, scale: 0.8 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ delay: 0.7 + i * 0.04 }}
                   className="px-3 py-1 rounded-md text-xs font-mono text-zinc-300 bg-white/[0.03] border border-white/[0.06]"
                 >
                   {t}
-                </span>
+                </motion.span>
               ))}
             </div>
-          </div>
+          </motion.div>
         </div>
       </motion.div>
     </motion.div>
-  );
-}
-
-function DetailBlock({
-  label,
-  children,
-}: {
-  label: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <div>
-      <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-zinc-600 block mb-2">
-        {label}
-      </span>
-      <p className="text-sm text-zinc-300 leading-relaxed">{children}</p>
-    </div>
   );
 }
 
